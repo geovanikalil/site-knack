@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knack Prestações de Serviço — Solução para todo serviço</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --red: #000000;
+      --red-cta: #616060;
+      --red-hover: #4e4e4e;
+      --hero-bg: #c7c7c7;
+      --section-light: #F5F5F5;
+      --dark: #333333;
+      --text-dark: #444444;
+      --text-muted: #777777;
+      --text-card: #999999;
+      --white: #FFFFFF;
+      --border-light: #E2E2E2;
+      --whatsapp-start: #0c9f24;
+      --whatsapp-end: #2bc038;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--white);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===========================
+       1. HEADER (estilo Telhaço + rascunho K | S L C | Lupa)
+       =========================== */
+    .site-header {
+      background-color: var(--red);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 92px;
+      gap: 24px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* Caixa da Logo */
+    .logo-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      background-color: var(--white);
+      border-radius: 6px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .logo-box:hover {
+      transform: scale(1.02);
+      opacity: 0.95;
+    }
+
+    .logo-img {
+      display: block;
+      height: 46px;
+      width: auto;
+      max-width: 210px;
+      object-fit: contain;
+    }
+
+    /* Linha divisória vertical igual ao rascunho */
+    .header-divider {
+      width: 2px;
+      height: 44px;
+      background-color: rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    /* Menu S - L - C */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      border-radius: 5px;
+      transition: background-color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 6px;
+      height: 2px;
+      background-color: var(--white);
+      transform: scaleX(0);
+      transition: transform 0.2s ease;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Ícone do WhatsApp no topo direito */
+    .header-whatsapp-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header-whatsapp-btn:hover {
+      background-color: var(--whatsapp-start);
+      border-color: var(--whatsapp-start);
+      color: var(--white);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--white);
+      border-radius: 5px;
+      color: var(--white);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===========================
+       2. HERO CARROSSEL (igual à foto do rascunho + fundo pontilhado Telhaço)
+       =========================== */
+    .hero-section {
+      position: relative;
+      background-color: var(--hero-bg);
+      background-image: radial-gradient(#BDBDBD 1.6px, transparent 1.6px);
+      background-size: 20px 20px;
+      border-bottom: 4px solid var(--red);
+      padding: 72px 0 84px;
+    }
+
+    .hero-slider-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Setas < e > nas laterais */
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.85);
+      color: var(--dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .slider-arrow:hover {
+      background-color: var(--red);
+      color: var(--white);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .slider-arrow.prev {
+      left: 16px;
+    }
+
+    .slider-arrow.next {
+      right: 16px;
+    }
+
+    .hero-slides {
+      width: 100%;
+    }
+
+    .hero-slide {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      padding: 0 56px;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .hero-slide.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.18;
+      color: #2C2C2C;
+      margin-bottom: 36px;
+    }
+
+    /* Caixa retangular do botão abaixo do título (igual ao rascunho) */
+    .hero-cta-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 240px;
+      min-height: 54px;
+      padding: 14px 28px;
+      background-color: var(--white);
+      border: 3px solid var(--dark);
+      border-radius: 5px;
+      color: var(--dark);
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-cta-box:hover {
+      background-color: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    /* ===========================
+       3. NOSSOS SERVIÇOS (2ª parte conforme rascunho)
+       =========================== */
+    .services-section {
+      padding: 72px 0 84px;
+      background-color: var(--white);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-title-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      padding: 4px 24px;
+      border-left: 3px solid var(--red);
+      border-right: 3px solid var(--red);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #2C2C2C;
+      line-height: 1.15;
+    }
+
+    .section-divider {
+      width: 100%;
+      max-width: 540px;
+      height: 2px;
+      background-color: var(--border-light);
+      margin: 0 auto 10px;
+    }
+
+    .section-divider-accent {
+      width: 72px;
+      height: 4px;
+      background-color: var(--red);
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    /* Grade 5 colunas na 1ª linha e 3 cards na 2ª linha */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--white);
+      border: 2px solid var(--border-light);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--red);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .service-card-media {
+      position: relative;
+      flex: 1;
+      min-height: 210px;
+      padding: 22px 16px 24px;
+      background-color: var(--section-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--text-dark);
+    }
+
+    .service-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      color: var(--dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .service-card:hover .service-card-icon {
+      transform: scale(1.06);
+      background-color: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .service-card-desc {
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--text-dark);
+      text-align: center;
+    }
+
+    .service-card-footer {
+      position: relative;
+      min-height: 58px;
+      padding: 16px 14px;
+      background-color: var(--white);
+      border-top: 2px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    /* Pequena aba/seta (^) central na linha divisória igual ao rascunho */
+    .service-card-footer::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      background-color: var(--white);
+      border-top: 2px solid var(--border-light);
+      border-left: 2px solid var(--border-light);
+      transform: translateX(-50%) rotate(45deg);
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .service-card:hover .service-card-footer {
+      border-top-color: var(--red);
+      background-color: var(--red);
+    }
+
+    .service-card:hover .service-card-footer::before {
+      border-top-color: var(--red);
+      border-left-color: var(--red);
+      background-color: var(--red);
+    }
+
+    .service-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: 0.02em;
+      transition: color 0.22s ease;
+    }
+
+    .service-card:hover .service-card-title {
+      color: var(--white);
+    }
+
+    /* ===========================
+       RESPONSIVO
+       =========================== */
+    @media (max-width: 1080px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-divider,
+      .main-nav {
+        display: none;
+      }
+
+      .main-nav.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 92px;
+        left: 0;
+        right: 0;
+        background-color: var(--red);
+        padding: 16px 24px 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .hero-section {
+        padding: 48px 0 60px;
+      }
+
+      .hero-slide {
+        padding: 0 38px;
+      }
+
+      .slider-arrow {
+        width: 38px;
+        height: 38px;
+      }
+
+      .slider-arrow.prev {
+        left: 6px;
+      }
+
+      .slider-arrow.next {
+        right: 6px;
+      }
+
+      .services-section {
+        padding: 52px 0 64px;
+      }
+
+      .section-title-box {
+        padding: 4px 16px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .service-card-media {
+        min-height: 165px;
+        padding: 18px 12px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOPO / HEADER: [K] | [S] [L] [C] ... [WhatsApp] -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="#" class="logo-box" aria-label="Início Knack Prestações de Serviço">
+          <img src="logo-knack.jpg" alt="Knack Prestações de Serviços" class="logo-img" />
+        </a>
+
+        <span class="header-divider" aria-hidden="true"></span>
+
+        <nav class="main-nav" id="mainNav" aria-label="Menu principal">
+          <a href="#servicos" class="nav-link">Serviços</a>
+          <a href="#lojas" class="nav-link">Lojas</a>
+          <a href="#contato" class="nav-link">Contato</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <a
+          href="#contato"
+          class="header-whatsapp-btn"
+          aria-label="Fale pelo WhatsApp"
+          title="WhatsApp"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.82 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.59.83 2.04.9 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.5.22.57.34.08.13.08.73-.16 1.41z" />
+          </svg>
+        </a>
+
+
+
+
+
+        <button
+          type="button"
+          class="mobile-toggle"
+          id="mobileToggle"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO / CARROSSEL COM SETAS < E >: Título + Caixa do Botão + Caixa de Imagem -->
+  <main>
+    <section class="hero-section" aria-label="Destaques principais">
+      <div class="container hero-slider-wrapper">
+        <button type="button" class="slider-arrow prev" id="prevSlide" aria-label="Slide anterior">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="hero-slides" id="heroSlides">
+          <!-- Slide 1 (principal, fiel ao rascunho) -->
+          <div class="hero-slide active">
+            <div class="hero-content">
+              <h1 class="hero-title">Knack Prestações de Serviço<br />tem solução pra todo serviço</h1>
+              <a href="#servicos" class="hero-cta-box">Nossos Serviços</a>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="slider-arrow next" id="nextSlide" aria-label="Próximo slide">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. NOSSOS SERVIÇOS: Título | Nossos Serviços | + Grade 5 + 3 cards -->
+    <section id="servicos" class="services-section" aria-labelledby="titulo-servicos">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-title-box">
+            <h2 id="titulo-servicos" class="section-title">Nossos Serviços</h2>
+          </div>
+          <div class="section-divider" aria-hidden="true"></div>
+          <div class="section-divider-accent" aria-hidden="true"></div>
+        </header>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-card-media">
+              <div class="service-card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="1"></rect>
+                  <line x1="3" y1="12" x2="21" y2="12"></line>
+                  <line x1="12" y1="4" x2="12" y2="12"></line>
+                  <line x1="8" y1="12" x2="8" y2="20"></line>
+                  <line x1="16" y1="12" x2="16" y2="20"></line>
+                </svg>
+              </div>
+              <p class="service-card-desc">Calhas, Construção, Serviços Gerais, Forro, Paredes, Estruturas, Pisos, Revestimentos, Portas, Janelas, Telhados e Telhas, Empreiteiro</p>
+            </div>
+            <div class="service-card-footer">
+              <h3 class="service-card-title">Pedreiro</h3>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card-media">
+              <div class="service-card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="16" height="18" rx="1"></rect>
+                  <line x1="12" y1="3" x2="12" y2="21"></line>
+                  <line x1="4" y1="12" x2="20" y2="12"></line>
+                </svg>
+              </div>
+              <p class="service-card-desc">Conserto, Instalação, Remoção, Substituição</p>
+            </div>
+            <div class="service-card-footer">
+              <h3 class="service-card-title">Vidraceiro</h3>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card-media">
+              <div class="service-card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                </svg>
+              </div>
+              <p class="service-card-desc">Inox, Soldagem, Alumínio</p>
+            </div>
+            <div class="service-card-footer">
+              <h3 class="service-card-title">Serralheiro</h3>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card-media">
+              <div class="service-card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10h18v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9z"></path>
+                  <path d="M7 10V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4"></path>
+                  <line x1="12" y1="10" x2="12" y2="20"></line>
+                </svg>
+              </div>
+              <p class="service-card-desc">Projetista de Móveis, Projeto e Fabricação, Reparo e Acabamento, Pisos e Decks, Restauração</p>
+            </div>
+            <div class="service-card-footer">
+              <h3 class="service-card-title">Marceneiro</h3>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card-media">
+              <div class="service-card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <p class="service-card-desc">Coberturas, Toldos, Conserto, Corrimão, Escada, Guarda-Corpo, Piso e Polimentos, Papel de Parede, Ar-condicionado, Portão Automático, Manutenção, Instalação e Remoção</p>
+            </div>
+            <div class="service-card-footer">
+              <h3 class="service-card-title">Instaladores</h3>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card-media">
+              <div class="service-card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <p class="service-card-desc">Mármores e Granitos</p>
+            </div>
+            <div class="service-card-footer">
+              <h3 class="service-card-title">Marmoraria e Granitos</h3>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card-media">
+              <div class="service-card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="6" rx="1"></rect>
+                  <path d="M12 9v4"></path>
+                  <path d="M12 13a2 2 0 0 1 2 2v6h-4v-6a2 2 0 0 1 2-2z"></path>
+                </svg>
+              </div>
+              <p class="service-card-desc">Casa, Apartamento, Móvel, Papel de Parede</p>
+            </div>
+            <div class="service-card-footer">
+              <h3 class="service-card-title">Pintor</h3>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card-media">
+              <div class="service-card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </div>
+              <p class="service-card-desc">Andaimes, Compressores, Elevadores, Escavadeiras, Geradores, Guinchos de Pequeno, Médio e Grande porte e Guindastes, Plataformas Articuladas e Rolos, Hall de entrada</p>
+            </div>
+            <div class="service-card-footer">
+              <h3 class="service-card-title">Outros</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Controle do Carrossel (< e >)
+    const slides = document.querySelectorAll('.hero-slide');
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      if (slides.length <= 1) return;
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentSlide);
+      });
+    }
+
+
+
+
+    document.getElementById('prevSlide').addEventListener('click', () => {
+      showSlide(currentSlide - 1);
+    });
+
+    document.getElementById('nextSlide').addEventListener('click', () => {
+      showSlide(currentSlide + 1);
+    });
+
+    // Menu mobile
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    mobileToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('mobile-open');
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
+
+
+
+
+
+
+
+    });
+  </script>
+</body>
+</html>
