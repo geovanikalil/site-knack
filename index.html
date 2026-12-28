@@ -588,8 +588,11 @@
 
       <div class="header-right">
         <a
-          href="#contato"
+          href="https://wa.me/5544988125995?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Knack%20Presta%C3%A7%C3%B5es%20de%20Servi%C3%A7o%20e%20gostaria%20de%20um%20or%C3%A7amento."
+          id="whatsappBtn"
           class="header-whatsapp-btn"
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label="Fale pelo WhatsApp"
           title="WhatsApp"
         >
@@ -789,6 +792,14 @@
   </main>
 
   <script>
+    // Configuração do botão do WhatsApp (trocar pelo número oficial com DDI + DDD)
+    const WHATSAPP_NUMBER = '5544988125995';
+    const WHATSAPP_MESSAGE = 'Olá! Vim pelo site da Knack Prestações de Serviço e gostaria de um orçamento.';
+    const whatsappBtn = document.getElementById('whatsappBtn');
+    if (whatsappBtn && WHATSAPP_NUMBER) {
+      whatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+    }
+
     // Controle do Carrossel (< e >)
     const slides = document.querySelectorAll('.hero-slide');
     let currentSlide = 0;
